@@ -35,7 +35,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 |---|---|---|---|---|---|
 | 0 | Setup | PLAN.md, agents, CLAUDE.md | main | Home page | Done |
 | 1 | Requirements | requirements.md | pushed | Claude - requirements.md | Done |
-| 2 | Architecture | architecture.md | - | - | Pending |
+| 2 | Architecture | architecture.md | pushed | Claude - architecture.md | Done |
 | 3 | Design review | design-review.md | - | - | Pending |
 | 4 | Impl plan | impl-plan.md | - | - | Pending |
 | 5 | Implementation | docsync/, tests/, run.py | - | - | Pending |

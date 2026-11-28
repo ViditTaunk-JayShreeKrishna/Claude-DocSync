@@ -11,7 +11,7 @@ Per step N (start at "$ARGUMENTS", else first step not Done in PLAN.md):
 4. Check each deliverable exists and is non-trivial. For steps 5-7 run `pytest -q`.
 5. Update the PLAN.md tracker (status, Git, Confluence columns).
 6. `git add -A && git commit -m "step N: <summary> (KAN-31)"` then `git push -u origin feature/KAN-31-doc-sync`. Commit trailer: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.
-7. Mirror each deliverable to Confluence space CLAUDEDS as a page titled "Claude - <file name>" (create if absent, update if present; body = the markdown content).
+7. Mirror EVERY document created or changed in this step to Confluence space CLAUDEDS (parent page id 1212623) as a page titled "Claude - <file name>": the step deliverable(s), PLAN.md (tracker), and docs/user-story.md at step 1. Create if absent, update if present (body = the full markdown content). This is the main objective of the project; never skip it.
 8. Add a one-line comment on KAN-31 with the step result and the commit/page link.
 9. Show the user a 3-line summary and STOP for approval. Never skip a gate. Step 8 opens the PR from the feature branch into `main` (never merge it yourself).
 
