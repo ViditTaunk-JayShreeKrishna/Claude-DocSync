@@ -16,7 +16,7 @@ Do NOT touch: GitHub repos `automated-documentation-sync*`, Confluence space `AD
 Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 
 ## Orchestrator
-`/sdlc` (`.claude/commands/sdlc.md`) runs in the main session. Per step it: reads the story (step 1) from JIRA, delegates to the step agent, checks output, commits and pushes to the feature branch, mirrors the document to Confluence as a page in `CLAUDEDS`, comments progress on KAN-31, updates this tracker, then waits for human approval.
+`/sdlc` (`.claude/commands/sdlc.md`) runs in the main session and only coordinates: per step it delegates the work to the step agent, checks the result, updates this tracker and docs/prompt-log.md, then delegates the sync (git + Confluence + JIRA) to `sync-agent`, then waits for human approval. Step 8 finalizes docs/prompt-log.md (every user prompt of the session).
 
 ## Agents (`.claude/agents/`)
 | Agent | Step | Output |
@@ -29,6 +29,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 | code-reviewer | 6 | reviewer-checklist.md |
 | verifier | 7 | validation-report.md, documentation-report.md |
 | pr-author | 8 | pr-description.md, CHANGELOG.md, release-report.md, PR to `main` |
+| sync-agent | every step | git commit and push, Confluence page per document, KAN-31 comment |
 
 ## Step tracker
 | # | Step | Deliverable | Git | Confluence | Status |
@@ -37,7 +38,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 | 1 | Requirements | requirements.md | pushed | Claude - requirements.md | Done |
 | 2 | Architecture | architecture.md, docs/architecture-flow.png | pushed | Claude - architecture.md | Done |
 | 3 | Design review | design-review.md, architecture.md (updated) | pushed | Claude - design-review.md | Done |
-| 4 | Impl plan | impl-plan.md | - | - | Pending |
+| 4 | Impl plan | impl-plan.md | pushed | Claude - impl-plan.md | Done |
 | 5 | Implementation | docsync/, tests/, run.py | - | - | Pending |
 | 6 | Review | reviewer-checklist.md | - | - | Pending |
 | 7 | Verify | validation-report.md, documentation-report.md | - | - | Pending |
