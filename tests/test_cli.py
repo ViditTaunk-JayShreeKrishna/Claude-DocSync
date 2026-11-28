@@ -1,11 +1,10 @@
 """T9: scenarios S1-S9 end to end through cli.main with a FakeSession (offline)."""
-import base64
 import re
 
 import requests
 
 from docsync import cli
-from tests.conftest import FakeSession, make_response
+from tests.conftest import FakeSession, github_responses, make_response
 
 SECTIONS = ["Overview", "Tech Stack", "Setup", "Usage", "Dependencies", "Tests", "License", "Last Updated"]
 GH_TOKEN = "ghp_" + "A1b2C3d4E5" * 3 + "F6g7H8"  # fake, 36 chars after prefix
@@ -17,26 +16,6 @@ CONF_ENV = {
     "CONFLUENCE_API_TOKEN": CONF_TOKEN,
     "CONFLUENCE_SPACE_KEY": "DOC",
 }
-README = "# T\n## Install\npip install x\n## Usage\nrun it\n## Tests\npytest\n"
-COMMIT = [{"sha": "abc123", "commit": {"message": "msg\nbody", "committer": {"date": "2024-05-01T10:00:00Z"}}}]
-
-
-def file_payload(text: str) -> dict:
-    raw = base64.encodebytes(text.encode()).decode()
-    return {"type": "file", "encoding": "base64", "size": len(text), "content": raw}
-
-
-def github_responses(readme=README, info=None, with_deps=True):
-    info = info or {"description": "A demo", "license": {"spdx_id": "MIT", "name": "MIT License"}}
-    root = [{"name": "requirements.txt", "type": "file"}] if with_deps else []
-    readme_resp = make_response(200, file_payload(readme)) if readme else make_response(404)
-    responses = [
-        make_response(200, info), make_response(200, COMMIT), make_response(200, {"Python": 900, "Shell": 10}),
-        make_response(200, root), readme_resp,
-    ]
-    if with_deps:
-        responses.append(make_response(200, file_payload("requests==2.0\n")))
-    return responses
 
 
 def run(argv, env, session):

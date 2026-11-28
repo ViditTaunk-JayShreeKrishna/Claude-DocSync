@@ -40,7 +40,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 | 3 | Design review | design-review.md, architecture.md (updated) | pushed | Claude - design-review.md | Done |
 | 4 | Impl plan | impl-plan.md | pushed | Claude - impl-plan.md | Done |
 | 5 | Implementation | docsync/, tests/, run.py, README.md (T1-T10 done, 208 tests, 100% cov) | pushed | Claude - impl-plan.md | Done |
-| 6 | Review | reviewer-checklist.md | - | - | Pending |
+| 6 | Review | reviewer-checklist.md (4 fixes, 213 tests, pip-audit clean) | pushed | Claude - reviewer-checklist.md | Done |
 | 7 | Verify | validation-report.md, documentation-report.md | - | - | Pending |
 | 8 | PR | pr-description.md, CHANGELOG.md, release-report.md | - | - | Pending |
 

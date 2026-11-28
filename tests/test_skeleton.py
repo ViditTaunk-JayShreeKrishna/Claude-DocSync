@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from conftest import FakeSession, make_response
+from tests.conftest import FakeSession, make_response
 
 
 def test_fake_session_records_calls_and_timeout():

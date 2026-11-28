@@ -4,6 +4,11 @@ from dataclasses import dataclass, field
 NOT_FOUND = "Not Found"
 
 
+def text_or_not_found(value: object) -> str:
+    """Stripped text, or `Not Found` for anything that is not a non-blank string."""
+    return value.strip() if isinstance(value, str) and value.strip() else NOT_FOUND
+
+
 @dataclass(frozen=True)
 class Commit:
     sha: str = NOT_FOUND

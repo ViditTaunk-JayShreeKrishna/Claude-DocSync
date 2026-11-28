@@ -176,3 +176,12 @@ def test_languages_non_dict_is_empty():
     responses[2] = make_response(200, [])
     data, _ = fetch(responses)
     assert data.languages == ()
+
+
+@pytest.mark.parametrize("message,expected", [("\n\nLeading blank\nbody", "Leading blank"), ("   ", "Not Found"), (None, "Not Found")])
+def test_commit_message_first_nonblank_line_or_not_found(message, expected):
+    responses = happy()
+    commit = [{"sha": "x", "commit": {"message": message, "committer": {"date": "2024-01-02T03:04:05Z"}}}]
+    responses[1] = make_response(200, commit)
+    data, _ = fetch(responses)
+    assert data.commit.message == expected

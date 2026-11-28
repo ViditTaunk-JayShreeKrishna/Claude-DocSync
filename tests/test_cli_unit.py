@@ -1,8 +1,10 @@
+import logging
+
 import pytest
 
 from docsync import cli
 from docsync.errors import OutputError
-from tests.conftest import FakeSession
+from tests.conftest import FakeSession, github_responses
 
 
 def _no_session():
@@ -53,10 +55,28 @@ def test_unexpected_exception_one_redacted_line(capsys, tmp_path, monkeypatch):
 
 
 def test_output_error_exit_1(capsys, tmp_path):
-    from tests.test_cli import github_responses
     blocker = tmp_path / "f"
     blocker.write_text("x")
     code = cli.main(["o/r", "--out", str(blocker / "d")], env={},
                     session_factory=lambda: FakeSession(github_responses()))
     assert code == 1
     assert "cannot write output file" in capsys.readouterr().err
+
+
+def test_library_log_records_are_redacted_on_stderr(capsys, monkeypatch):
+    secret = "s3cr3t-runtime-value"
+
+    def noisy(*_a, **_k):
+        logging.getLogger("urllib3.connectionpool").warning("retry with %s and password=hunter2", secret)
+        return []
+
+    monkeypatch.setattr(cli, "_run", noisy)
+    assert cli.main(["a/b"], env={"GITHUB_TOKEN": secret}, session_factory=_no_session) == 0
+    err = capsys.readouterr().err
+    assert "retry with [REDACTED]" in err and secret not in err and "hunter2" not in err
+
+
+def test_log_handler_is_removed_after_main():
+    before = list(logging.getLogger().handlers)
+    cli.main(["--help"], env={}, session_factory=_no_session)
+    assert logging.getLogger().handlers == before

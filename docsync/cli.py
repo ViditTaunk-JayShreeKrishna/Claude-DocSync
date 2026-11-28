@@ -1,5 +1,6 @@
 """CLI: the only module that touches argv, os.environ, stdout, stderr and the filesystem."""
 import argparse
+import logging
 import os
 import sys
 from collections.abc import Callable, Mapping, Sequence
@@ -11,7 +12,7 @@ from docsync.errors import DocSyncError, InvalidInputError, OutputError
 from docsync.services import doc_generator
 from docsync.services.confluence_client import ConfluenceClient
 from docsync.services.github_client import GitHubClient
-from docsync.services.redactor import redact
+from docsync.services.redactor import RedactingFilter, redact
 from docsync.validation import output_filename, require_confluence_env, validate_repo
 
 SECRET_ENV_VARS = ("GITHUB_TOKEN", "CONFLUENCE_API_TOKEN", "CONFLUENCE_EMAIL")
@@ -75,6 +76,14 @@ def _configure_streams() -> None:
             stream.reconfigure(errors="replace")
 
 
+def _redacting_log_handler(secrets: list[str]) -> logging.Handler:
+    """Stderr handler whose filter redacts every record, including library loggers (NFR-2)."""
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setLevel(logging.WARNING)
+    handler.addFilter(RedactingFilter(secrets))
+    return handler
+
+
 def _fail(message: str, secrets: list[str]) -> None:
     print(redact(f"Error: {_one_line(message)}", secrets), file=sys.stderr)
 
@@ -85,6 +94,8 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     env = os.environ if env is None else env
     factory = session_factory or requests.Session
     secrets = [env[name] for name in SECRET_ENV_VARS if env.get(name)]
+    log_handler = _redacting_log_handler(secrets)
+    logging.getLogger().addHandler(log_handler)
     try:
         args = _build_parser().parse_args(argv)
         for line in _run(args, env, secrets, factory):
@@ -98,3 +109,5 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     except Exception as exc:  # NFR-4: never a traceback
         _fail(f"unexpected failure: {type(exc).__name__}: {exc}", secrets)
         return 1
+    finally:
+        logging.getLogger().removeHandler(log_handler)

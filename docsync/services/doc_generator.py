@@ -3,7 +3,7 @@ import json
 import re
 import tomllib
 
-from docsync.models import NOT_FOUND, RepoData
+from docsync.models import NOT_FOUND, RepoData, text_or_not_found
 
 MAX_SECTION_CHARS = 20_000
 MAX_DEPS_PER_FILE = 200
@@ -182,12 +182,8 @@ def _dependencies_section(files: dict[str, str]) -> str:
 
 # ------------------------------------------------------------- rendering
 
-def _text_or_not_found(value: str | None) -> str:
-    return value.strip() if value and value.strip() else NOT_FOUND
-
-
 def _license(value: str | None) -> str:
-    text = _text_or_not_found(value)
+    text = text_or_not_found(value)
     return NOT_FOUND if text.upper() == "NOASSERTION" else text
 
 
@@ -199,13 +195,13 @@ def _tech_stack(languages: tuple[str, ...]) -> str:
 def render(data: RepoData) -> str:
     """Render the 8 fixed sections in order. Same input gives identical output."""
     sections = [
-        ("Overview", _text_or_not_found(data.description)),
+        ("Overview", text_or_not_found(data.description)),
         ("Tech Stack", _tech_stack(data.languages)),
         ("Setup", extract_section(data.readme, SETUP_KEYS)),
         ("Usage", extract_section(data.readme, USAGE_KEYS)),
         ("Dependencies", _dependencies_section(data.dependency_files)),
         ("Tests", extract_section(data.readme, TESTS_KEYS)),
         ("License", _license(data.license)),
-        ("Last Updated", _text_or_not_found(data.commit.date)),
+        ("Last Updated", text_or_not_found(data.commit.date)),
     ]
     return "\n\n".join(f"## {title}\n\n{body}" for title, body in sections) + "\n"

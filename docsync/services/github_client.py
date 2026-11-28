@@ -17,7 +17,7 @@ from docsync.errors import (
     RateLimitError,
     RepoNotFoundError,
 )
-from docsync.models import NOT_FOUND, Commit, RepoData
+from docsync.models import NOT_FOUND, Commit, RepoData, text_or_not_found
 
 API_ROOT = "https://api.github.com"
 TIMEOUT = 15
@@ -48,7 +48,7 @@ class GitHubClient:
         return RepoData(
             owner=owner,
             repo=repo,
-            description=_text_or_not_found(info.get("description")),
+            description=text_or_not_found(info.get("description")),
             languages=languages,
             license=_license_name(info.get("license")),
             commit=commit,
@@ -172,12 +172,12 @@ def _parse_commit(item: Any) -> Commit:
     detail = item.get("commit") if isinstance(item, dict) else None
     if not isinstance(detail, dict):
         return Commit()
-    message = _text_or_not_found(detail.get("message")).splitlines()[0]
+    message = text_or_not_found(detail.get("message")).splitlines()[0]
     committer = detail.get("committer") if isinstance(detail.get("committer"), dict) else {}
     return Commit(
-        sha=_text_or_not_found(item.get("sha")),
+        sha=text_or_not_found(item.get("sha")),
         message=message,
-        date=_text_or_not_found(committer.get("date")),
+        date=text_or_not_found(committer.get("date")),
     )
 
 
@@ -195,10 +195,6 @@ def _license_name(value: Any) -> str:
     if not spdx or spdx == "NOASSERTION":
         return NOT_FOUND
     return str(spdx)
-
-
-def _text_or_not_found(value: Any) -> str:
-    return value if isinstance(value, str) and value.strip() else NOT_FOUND
 
 
 def _as_int(value: Any) -> int:

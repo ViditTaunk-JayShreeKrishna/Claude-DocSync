@@ -4,17 +4,10 @@ import base64
 import pytest
 
 from docsync.services.github_client import DEPENDENCY_FILES, MAX_FILE_BYTES, GitHubClient
-from tests.conftest import FakeSession, make_response
+from tests.conftest import FakeSession, file_payload, make_response
 
 REPO = {"description": "d", "license": None}
 COMMIT = [{"sha": "s", "commit": {"message": "m", "committer": {"date": "2024-01-01T00:00:00Z"}}}]
-
-
-def file_payload(text: str, **over) -> dict:
-    raw = base64.encodebytes(text.encode("utf-8")).decode()  # includes newlines
-    payload = {"type": "file", "encoding": "base64", "size": len(text), "content": raw}
-    payload.update(over)
-    return payload
 
 
 def listing(*names, kind="file"):
