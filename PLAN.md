@@ -39,7 +39,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 | 2 | Architecture | architecture.md, docs/architecture-flow.png | pushed | Claude - architecture.md | Done |
 | 3 | Design review | design-review.md, architecture.md (updated) | pushed | Claude - design-review.md | Done |
 | 4 | Impl plan | impl-plan.md | pushed | Claude - impl-plan.md | Done |
-| 5 | Implementation | docsync/, tests/, run.py (batch 1: T1-T3 done, 94 tests, 100% cov) | pushed | Claude - impl-plan.md | In progress |
+| 5 | Implementation | docsync/, tests/, run.py (batches 1-2: T1-T7 done, 191 tests, 100% cov) | pushed | Claude - impl-plan.md | In progress |
 | 6 | Review | reviewer-checklist.md | - | - | Pending |
 | 7 | Verify | validation-report.md, documentation-report.md | - | - | Pending |
 | 8 | PR | pr-description.md, CHANGELOG.md, release-report.md | - | - | Pending |
