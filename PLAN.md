@@ -42,7 +42,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 | 5 | Implementation | docsync/, tests/, run.py, README.md (T1-T10 done, 208 tests, 100% cov) | pushed | Claude - impl-plan.md | Done |
 | 6 | Review | reviewer-checklist.md (4 fixes, 213 tests, pip-audit clean) | pushed | Claude - reviewer-checklist.md | Done |
 | 7 | Verify | validation-report.md, documentation-report.md (15 PASS, 0 FAIL, 2 NOT DONE: live Confluence publish needs user credentials, live empty-repo run) | pushed | Claude - validation-report.md | Done (live publish pending) |
-| 8 | PR | pr-description.md, CHANGELOG.md, release-report.md (pr-author was interrupted by an API spend limit; not yet written) | - | - | Pending |
+| 8 | PR | pr-description.md, CHANGELOG.md, release-report.md; PR opened by pr-author from feature/KAN-31-doc-sync into main | pushed | Claude - pr-description.md | Done (PR open, not merged; live publish pending) |
 
 ## Target layout
 ```
