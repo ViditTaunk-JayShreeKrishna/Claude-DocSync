@@ -51,3 +51,22 @@ Source: architecture.md (incl. sections 9 and 10), requirements.md. 10 tasks, on
 | FR-15 | T9 (plus tests in every task) | | |
 
 Scenarios: S1, S2, S3, S4, S5, S6, S7, S8, S9 are all implemented in T9; unit-level pieces are in T2 to T7.
+
+## Results (actual outcome per task, recorded after Steps 5-7)
+All 10 tasks were built by the `implementer` agent; the orchestrator re-ran the full suite after every batch. Test counts are the current numbers (`pytest --collect-only`); 213 in total, 100% line coverage of `docsync/`, gate 85%.
+
+| Task | Tests now | Commit | Result and notes |
+|---|---|---|---|
+| T1 Skeleton | 4 (`test_skeleton.py`) | `cb1054a` | Pinned `requests==2.34.2`, `markdown==3.11.4`, `pytest==9.2.0`, `pytest-cov==7.1.0`; `FakeSession` records every call and its `timeout` kwarg. |
+| T2 Errors, models, validation | 65 (`test_errors` 10, `test_models` 6, `test_validation` 49) | `cb1054a` | FR-2 regex uses `\Z` so a trailing newline is rejected; `.`, `..` and trailing-dot names rejected; reserved Windows names get a `_` prefix. |
+| T3 Redactor | 25 (`test_redactor.py`) | `cb1054a` | One test per pattern plus the exact-value path; key=value rule deliberately broad (best effort). Batch 1 total 94 tests. |
+| T4 GitHub client core | 28 (`test_github_client.py`, 24 at build, +4 added in review) | `255efee` | Order repo, commit, languages; empty repo fails fast after 2 calls; messages never contain bodies or URLs. |
+| T5 GitHub client files | 18 (`test_github_files.py`, 19 at build, 1 helper moved to `conftest.py` in review) | `255efee` | Dependency files fetched only if listed in the root listing; 512 KB cap; worst case exactly 11 calls (tested). |
+| T6 Doc generator | 27 (`test_doc_generator.py`) | `255efee` | 8 fixed sections; README rules per architecture 9.6; byte-identical output on repeat. |
+| T7 Confluence client | 27 (`test_confluence_client.py`) | `255efee` | Raw HTML escaped, redirects refused, create or update with `version + 1`; also converts Markdown tables (small addition). Batch 2 total 191 tests. |
+| T8 CLI and `run.py` | 10 (`test_cli_unit.py`) | `30c7cd0` | Local file written before the Confluence variable check; one redacted `Error:` line, exit 2 for bad input, 1 otherwise. |
+| T9 Scenario tests S1-S9 | 9 (`test_cli.py`) | `30c7cd0` | One end-to-end test per scenario; `--cov-fail-under=85` switched on. Batch 3 total 208 tests. |
+| T10 README | none | `30c7cd0` | Install, usage, variables, limitations; example output added after Step 7. |
+| Step 6 review fixes | +5 tests, total 213 | `2a00bfd` | Commit-message blank-line bug, logging redaction handler attached, bare `pytest -q` fixed, duplicated helpers merged. |
+
+Live evidence (Step 7, commit `c81b7aa`): 15 checks PASS, 0 FAIL, 2 NOT DONE (live Confluence create-then-update needs the user's credentials; live empty-repo run). See `validation-report.md`.

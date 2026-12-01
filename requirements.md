@@ -112,3 +112,19 @@ Then the local file is written, stderr shows one `Error:` line naming `CONFLUENC
 | AC5 | FR-2, FR-10, FR-13, NFR-4 | S4, S5, S6, S7, S9 |
 | AC6 | FR-1, FR-11, FR-12, FR-13, FR-14 | S8, S9 |
 | AC7 | FR-15, NFR-6, NFR-7 | S1-S9 |
+
+## 8. Verification status (recorded after Step 7)
+Source: validation-report.md section 6. 213 offline tests pass (100% coverage); live runs were made against real GitHub repos.
+
+| Requirement | Status |
+|---|---|
+| FR-1, FR-2 | Verified offline (S4) and live (exit 2 on invalid input) |
+| FR-3, FR-5, FR-6, FR-7, FR-8 | Verified offline (S1, S2) and live (octocat/Hello-World, psf/requests, every field cross-checked against GitHub) |
+| FR-4 | Offline only (live runs were unauthenticated) |
+| FR-9, NFR-1, NFR-2 | Verified offline (S3, redactor tests, secrets grep); no secret reachable in live output |
+| FR-10 | Offline (S4-S7); live for 404 and invalid input; rate limit, network and empty repo offline only |
+| FR-11, FR-12 (Confluence create, update) | Offline against fake responses (S8); live publish NOT yet run (needs the user's Confluence credentials) |
+| FR-13 | Offline (S9) and live (local file written first, error names only the variable) |
+| FR-14, FR-15, NFR-7 | Verified (213 tests, coverage gate 85%, actual 100%) |
+| NFR-3, NFR-4, NFR-6, NFR-8, NFR-9 | Verified offline (Python 3.12 on Windows only) |
+| NFR-5 | Verified live (two runs of psf/requests are byte-identical) |

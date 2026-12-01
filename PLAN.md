@@ -29,7 +29,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 | code-reviewer | 6 | reviewer-checklist.md |
 | verifier | 7 | validation-report.md, documentation-report.md |
 | pr-author | 8 | pr-description.md, CHANGELOG.md, release-report.md, PR to `main` |
-| sync-agent | every step | git commit and push, Confluence page per document, KAN-31 comment |
+| sync-agent | every step | git commit and push, Confluence page per document, KAN-31 comment (follows skill `sync-docs`, `.claude/skills/sync-docs/SKILL.md`) |
 
 ## Step tracker
 | # | Step | Deliverable | Git | Confluence | Status |
@@ -42,7 +42,7 @@ Stack: Python 3.11+, `requests`, `markdown`, `pytest`. No LLM calls at runtime.
 | 5 | Implementation | docsync/, tests/, run.py, README.md (T1-T10 done, 208 tests, 100% cov) | pushed | Claude - impl-plan.md | Done |
 | 6 | Review | reviewer-checklist.md (4 fixes, 213 tests, pip-audit clean) | pushed | Claude - reviewer-checklist.md | Done |
 | 7 | Verify | validation-report.md, documentation-report.md, docs/sample-output/ (15 PASS, 0 FAIL, 2 NOT DONE: live Confluence publish needs user credentials, live empty-repo run) | pushed | Claude - validation-report.md | Done (live publish pending) |
-| 8 | PR | pr-description.md, CHANGELOG.md, release-report.md | - | - | Pending |
+| 8 | PR | pr-description.md, CHANGELOG.md, release-report.md (pr-author was interrupted by an API spend limit; not yet written) | - | - | Pending |
 
 ## Target layout
 ```
