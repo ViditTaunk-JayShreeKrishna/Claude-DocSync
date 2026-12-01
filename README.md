@@ -47,7 +47,7 @@ Error: repository must be in the form owner/repo
 > python run.py octocat/Hello-World --publish   (no Confluence variables set; exit 1)
 Error: CONFLUENCE_BASE_URL is not set
 ```
-Generated page for `psf/requests` (`docs/sample-output/requests-documentation.md`; running it twice gives byte-identical files):
+Generated page for `psf/requests` (running it twice gives byte-identical files):
 ````
 ## Overview
 
@@ -88,7 +88,7 @@ Apache-2.0
 
 2026-10-26T17:14:41Z
 ````
-`Usage` and `Tests` are `Not Found` there because that README has no heading containing "usage", "example" or "test"; the tool never guesses. A second sample, `docs/sample-output/Hello-World-documentation.md`, shows the empty case (a repo with almost no metadata). Full checks of both against GitHub are in `documentation-report.md`.
+`Usage` and `Tests` are `Not Found` there because that README has no heading containing "usage", "example" or "test"; the tool never guesses. A repo with almost no metadata (`octocat/Hello-World`) gives `Not Found` in six of the eight sections. Full checks of both runs against GitHub are in `documentation-report.md`.
 
 ## Run the tests
 ```

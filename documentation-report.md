@@ -1,6 +1,6 @@
 # Documentation quality report: generated documents (KAN-31, Step 7)
 
-Generated 2026-11-29 by the live runs in validation-report.md. Copies are in `docs/sample-output/`. Source of truth: read-only `gh api` calls (`repos/<r>`, `/languages`, `/license`, `/commits?per_page=1`, `/contents`, `/readme`, `pyproject.toml`).
+Generated 2026-11-29 by the live runs in validation-report.md. The generated files are not kept in the repository (regenerate them with the commands in validation-report.md; the psf/requests page is shown in README.md). Source of truth: read-only `gh api` calls (`repos/<r>`, `/languages`, `/license`, `/commits?per_page=1`, `/contents`, `/readme`, `pyproject.toml`).
 
 ## 1. octocat/Hello-World (`Hello-World-documentation.md`)
 

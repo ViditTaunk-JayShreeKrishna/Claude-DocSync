@@ -21,7 +21,7 @@ Environment check: no `GITHUB_TOKEN` and no `CONFLUENCE_*` variables were set (c
 | B8 | No Traceback in any live run | none | 0 occurrences in stdout and stderr of all 7 runs | PASS |
 | B9 | Hello-World facts match GitHub | all fields match | all match (documentation-report.md) | PASS |
 | B10 | psf/requests facts match GitHub | all fields match | all match (documentation-report.md) | PASS |
-| C1 | Sample docs free of secrets, copied to `docs/sample-output/` | yes | grep for token/password/Bearer/REDACTED patterns: no hits; both files copied | PASS |
+| C1 | Generated docs free of secrets | yes | grep for token/password/Bearer/REDACTED patterns: no hits (files later removed from the repo as redundant; the psf/requests page is shown in README.md) | PASS |
 | N1 | Live Confluence publish create then update (S8, FR-11, FR-12) | page created, then updated v+1 | NOT RUN: no credentials on this machine | NOT DONE |
 | N2 | Live empty-repo run (S7, FR-10) | `Error:` empty repository, exit non-zero | NOT RUN: no suitable public empty repo; covered by offline test `test_s7_empty_repo` only | NOT DONE |
 
